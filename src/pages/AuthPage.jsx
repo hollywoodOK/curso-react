@@ -4,6 +4,18 @@ import { Helmet } from "react-helmet-async";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/useAuth";
 
+function getAuthErrorMessage(authError) {
+  if (["auth/invalid-credential", "auth/wrong-password", "auth/user-not-found"].includes(authError?.code)) {
+    return "El correo o la contraseña no son correctos. Verifica tus datos e inténtalo nuevamente.";
+  }
+
+  if (authError?.code === "auth/invalid-email") {
+    return "Ingresa un correo electrónico válido.";
+  }
+
+  return "No se pudo completar la autenticación. Inténtalo nuevamente.";
+}
+
 function AuthPage({ mode }) {
   const isRegister = mode === "register";
   const { login, register } = useAuth();
@@ -27,7 +39,7 @@ function AuthPage({ mode }) {
       }
       navigate(location.state?.from?.pathname || "/admin", { replace: true });
     } catch (authError) {
-      setError(authError.message || "No se pudo completar la autenticación.");
+      setError(getAuthErrorMessage(authError));
     } finally {
       setSubmitting(false);
     }

@@ -1,8 +1,8 @@
 import { useContext } from "react";
-import { CartContext } from "./CartContext";
+import { CarritoContext } from "./CartContext";
 
 export function useCart() {
-  const context = useContext(CartContext);
+  const context = useContext(CarritoContext);
 
   if (context === null) {
     throw new Error("useCart debe usarse dentro de CartProvider.");

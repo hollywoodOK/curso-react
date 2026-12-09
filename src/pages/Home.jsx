@@ -1,8 +1,10 @@
 import { Link } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
 
 function Home() {
   return (
     <main className="container home-content">
+      <Helmet><title>Inicio | T de Tienda</title></Helmet>
       <section className="hero-section">
         <div className="hero-copy">
           <p className="eyebrow">OBJETOS PARA DISFRUTAR CADA DÍA</p>

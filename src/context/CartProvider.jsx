@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { CartContext } from "./CartContext";
+import { CarritoContext } from "./CartContext";
 
 function CartProvider({ children }) {
   const [cart, setCart] = useState([]);
@@ -17,12 +17,16 @@ function CartProvider({ children }) {
     setCart((currentCart) => currentCart.filter((_, index) => index !== productIndex));
   }
 
+  function clearCart() {
+    setCart([]);
+  }
+
   const cartCount = cart.length;
 
   return (
-    <CartContext.Provider value={{ cart, cartCount, addToCart, removeFromCart, feedback, setFeedback }}>
+    <CarritoContext.Provider value={{ cart, cartCount, addToCart, removeFromCart, clearCart, feedback, setFeedback }}>
       {children}
-    </CartContext.Provider>
+    </CarritoContext.Provider>
   );
 }
 

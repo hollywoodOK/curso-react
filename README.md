@@ -1,16 +1,42 @@
-# React + Vite
+# T de Tienda
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Base de un eCommerce sencillo con React, Vite, React Router y Firebase.
 
-Currently, two official plugins are available:
+## Requisitos
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Node.js y npm
+- Un proyecto de Firebase con Authentication y Cloud Firestore habilitados
 
-## React Compiler
+## Ejecutar en local
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. Instala las dependencias:
 
-## Expanding the ESLint configuration
+   ```bash
+   npm install
+   ```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+2. Copia `.env.example` como `.env` y completa los datos de tu proyecto Firebase (Firebase Console → Configuración del proyecto → Tus apps).
+
+3. En Firebase Authentication, habilita el proveedor **Correo electrónico/contraseña**. En Firestore, crea la base de datos. Los productos se guardan en la colección `products`; puedes crear el primer producto desde el panel de gestión después de iniciar sesión.
+
+4. Inicia el servidor:
+
+   ```bash
+   npm run dev
+   ```
+
+5. Abre la URL que muestra Vite (normalmente `http://localhost:5173`).
+
+También están disponibles `npm run build` para compilar y `npm run lint` para revisar el código.
+
+## Funcionalidades
+
+- Catálogo con búsqueda inmediata y paginación, detalle y carrito global mediante Context API.
+- Productos con imagen opcional mediante un enlace directo HTTPS/HTTP; usa imágenes que tengas derecho a publicar.
+- Registro e inicio de sesión con Firebase Authentication.
+- Panel `/admin` protegido para agregar, editar y eliminar productos en Firestore.
+- Si Firebase no está configurado, el catálogo público usa `public/productos.json` como datos de ejemplo; el inicio de sesión y el panel requieren configurar `.env`.
+
+## Seguridad de Firestore
+
+La protección de `/admin` en React controla la navegación, pero no sustituye las reglas de Firestore. Configura reglas en Firebase Console que permitan leer el catálogo y limiten las escrituras a usuarios autenticados. Para una tienda real, limita la gestión a cuentas autorizadas y no permitas escrituras solo por estar autenticado.

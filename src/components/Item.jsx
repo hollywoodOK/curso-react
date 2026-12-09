@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { useCart } from "../context/useCart";
+import ProductVisual from "./ProductVisual";
 
 function Item({ product }) {
   const { addToCart } = useCart();
@@ -7,11 +8,11 @@ function Item({ product }) {
   return (
     <article className="product-card">
       <Link className="product-card-link" to={`/producto/${product.id}`} aria-label={`Ver detalle de ${product.name}`}>
-        <div className="product-icon" aria-hidden="true">{product.icon}</div>
+        <ProductVisual product={product} className="product-icon" />
         <div className="product-info">
           <h2>{product.name}</h2>
           <p>{product.description}</p>
-          <strong className="product-price">${product.price.toLocaleString("es-CL")}</strong>
+          <strong className="product-price">${Number(product.price).toLocaleString("es-CL")}</strong>
         </div>
       </Link>
       <button

@@ -1,6 +1,8 @@
 import { Link, useParams } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
 import { useCart } from "../context/useCart";
 import { useProducts } from "../hooks/useProducts";
+import ProductVisual from "../components/ProductVisual";
 
 function ProductDetail() {
   const { id } = useParams();
@@ -19,6 +21,7 @@ function ProductDetail() {
   if (!product) {
     return (
       <main className="container page-content">
+        <Helmet><title>Producto no encontrado | T de Tienda</title></Helmet>
         <div className="empty-cart">
           <h1>Producto no encontrado</h1>
           <p>Ese producto no está en nuestro catálogo.</p>
@@ -32,7 +35,7 @@ function ProductDetail() {
     <main className="container page-content">
       <Link className="back-link" to="/productos">← Volver a productos</Link>
       <article className="detail-card">
-        <div className="detail-icon" aria-hidden="true">{product.icon}</div>
+        <ProductVisual product={product} className="detail-icon" />
         <div className="detail-info">
           <p className="eyebrow">DETALLE DEL PRODUCTO</p>
           <h1>{product.name}</h1>
